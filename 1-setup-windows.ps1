@@ -104,6 +104,8 @@ if (-not $root -and -not $isAdmin -and -not $DryRun) {
 }
 
 # ------------------------------------------------------------------ logging
+# Started here, not earlier: an unelevated run hands over to an elevated copy
+# of itself, and two processes appending to one transcript collide.
 if (-not $DryRun) {
     try { Start-Transcript -Path $LogPath -Append | Out-Null } catch { }
 }
