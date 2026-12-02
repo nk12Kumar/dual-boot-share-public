@@ -92,6 +92,26 @@ setup already turns Fast Startup off, which is what makes shutting down safe.)
 Logs: `setup-windows.log` next to the Windows script; `/etc/fstab.backup.*` on the Linux side (the three
 newest are kept).
 
+## Changing the size later
+
+Double-click **`3-Change-Shared-Size.cmd`**. It shows how big the drive is now and how much room there
+is, lets you pick a new size (or type any number of GB), then rebuilds it:
+
+1. copies everything off the drive to a temporary folder on `C:`
+2. **checks** the copy — same number of files, same total bytes
+3. deletes the partition, gives the space back to `C:` (or takes more from it)
+4. creates the drive again at the new size, exFAT, same letter
+5. copies the files back and checks them again
+6. deletes the temporary copy
+
+Nothing is deleted before the copy has been verified, and if anything fails half way it tells you the
+folder holding your files. It needs free space on `C:` equal to what the drive currently holds, so
+empty the drive of anything you can re-download before shrinking it a lot.
+
+An exFAT partition cannot be resized in place by Windows, and the shared drive sits between `C:` and the
+recovery partition, so there is no way to grow it without this copy-and-rebuild. That is why the setup
+asks for a size up front.
+
 ## Options
 
 ```
