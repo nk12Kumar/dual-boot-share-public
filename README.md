@@ -11,7 +11,8 @@ format both systems read and write natively — exFAT — and points both at it,
 - Your Windows files are also readable from Linux at `/mnt/windows`
 - One-time setup, about 3 minutes per system
 
-**Download:** grab `dual-boot-share-1.0.0.zip` from [Releases](../../releases), or clone this repo.
+**Download:** grab `dual-boot-share-1.0.0.zip` from
+[Releases](https://github.com/nk12Kumar/dual-boot-share-public/releases/latest), or clone this repo.
 
 ---
 
