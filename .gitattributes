@@ -1,0 +1,7 @@
+# Line endings matter here: the .sh file is executed on Linux and a CR breaks
+# bash ("$'\r': command not found"), while the .cmd file is executed by cmd.exe.
+* text=auto
+*.sh   text eol=lf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+*.md   text eol=lf
